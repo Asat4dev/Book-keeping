@@ -16,20 +16,21 @@ import Clients from './pages/Clients'
 import Invoices from './pages/Invoices'
 import Receipts from './pages/Receipts'
 import Catalog from './pages/Catalog'
+import Sell from './pages/Sell'
+import Finance from './pages/Finance'
+import Settings from './pages/Settings'
 
-// Loading screen
 function LoadingScreen() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    <div className="min-h-screen flex items-center justify-center bg-[#f8f9fc]">
       <div className="flex flex-col items-center gap-3">
-        <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-        <p className="text-sm text-gray-500 font-medium">Loading...</p>
+        <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+        <p className="text-sm text-slate-500 font-medium">Loading...</p>
       </div>
     </div>
   )
 }
 
-// Inner app — reads user from context, no prop drilling
 function AppRoutes() {
   const { user, loading } = useAppContext()
 
@@ -61,6 +62,9 @@ function AppRoutes() {
         <Route path="/invoices" element={<Invoices />} />
         <Route path="/receipts" element={<Receipts />} />
         <Route path="/catalog" element={<Catalog />} />
+        <Route path="/sell" element={<Sell />} />
+        <Route path="/finance" element={<Finance />} />
+        <Route path="/settings" element={<Settings />} />
       </Route>
 
       {/* Redirect any other link */}

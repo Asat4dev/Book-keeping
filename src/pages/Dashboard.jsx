@@ -92,6 +92,12 @@ export default function Dashboard() {
 
   const quickLinks = [
     {
+      title: 'Sell & Orders',
+      path: '/sell',
+      icon: '🛍️',
+      desc: 'Orders, storefront & quotes',
+    },
+    {
       title: 'Transactions',
       path: '/transactions',
       icon: '💳',
@@ -113,16 +119,10 @@ export default function Dashboard() {
       count: clients.length,
     },
     {
-      title: 'Receipts',
-      path: '/receipts',
-      icon: '🧾',
-      desc: 'Track expense proof',
-    },
-    {
-      title: 'Catalog',
-      path: '/catalog',
-      icon: '📦',
-      desc: 'Products & service fees',
+      title: 'Finance Report',
+      path: '/finance',
+      icon: '📊',
+      desc: 'Profit, margin & breakdowns',
     },
   ]
 
@@ -293,11 +293,10 @@ export default function Dashboard() {
               <div key={tx.id} className="py-3 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <div
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-bold shrink-0 ${
-                      tx.type === 'Income'
-                        ? 'bg-emerald-50 text-emerald-600'
-                        : 'bg-rose-50 text-rose-600'
-                    }`}
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-bold shrink-0 ${tx.type === 'Income'
+                      ? 'bg-emerald-50 text-emerald-600'
+                      : 'bg-rose-50 text-rose-600'
+                      }`}
                   >
                     {tx.type === 'Income' ? '↓' : '↑'}
                   </div>
@@ -309,9 +308,8 @@ export default function Dashboard() {
                   </div>
                 </div>
                 <span
-                  className={`text-sm font-bold whitespace-nowrap ${
-                    tx.type === 'Income' ? 'text-emerald-600' : 'text-rose-600'
-                  }`}
+                  className={`text-sm font-bold whitespace-nowrap ${tx.type === 'Income' ? 'text-emerald-600' : 'text-rose-600'
+                    }`}
                 >
                   {tx.type === 'Income' ? '+' : '-'}{formatMoney(tx.amount)}
                 </span>
