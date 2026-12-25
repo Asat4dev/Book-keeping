@@ -6,6 +6,15 @@ import Sidebar from './Sidebar'
 import Header from './Header'
 import { useAppContext } from '../store/AppContext'
 
+const PAGE_META = {
+  dashboard: { title: 'Dashboard', subtitle: 'Your live financial overview' },
+  transactions: { title: 'Transactions', subtitle: 'Track money in and money out' },
+  invoices: { title: 'Invoices', subtitle: 'Create, manage, and print client bills' },
+  clients: { title: 'Clients', subtitle: 'Your customer directory' },
+  receipts: { title: 'Receipts', subtitle: 'Expense proofs and vouchers' },
+  catalog: { title: 'Catalog', subtitle: 'Products and service pricing' },
+}
+
 export default function Layout() {
   const { user } = useAppContext()
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -14,9 +23,10 @@ export default function Layout() {
 
   // Get current active tab from url (e.g. /transactions -> transactions)
   const currentTab = location.pathname.replace('/', '') || 'dashboard'
-
-  // Capitalize title for the header
-  const pageTitle = currentTab.charAt(0).toUpperCase() + currentTab.slice(1)
+  const meta = PAGE_META[currentTab] || {
+    title: currentTab.charAt(0).toUpperCase() + currentTab.slice(1),
+    subtitle: '',
+  }
 
   const handleLogout = async () => {
     try {
@@ -28,7 +38,7 @@ export default function Layout() {
   }
 
   return (
-    <div className="flex h-screen bg-gray-50 overflow-hidden font-sans">
+    <div className="flex h-screen bg-slate-50 overflow-hidden font-sans">
       {/* Sidebar navigation */}
       <Sidebar
         isOpen={sidebarOpen}
@@ -45,7 +55,8 @@ export default function Layout() {
       {/* Main content area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         <Header
-          title={pageTitle}
+          title={meta.title}
+          subtitle={meta.subtitle}
           onOpenMenu={() => setSidebarOpen(true)}
           onLogout={handleLogout}
         />

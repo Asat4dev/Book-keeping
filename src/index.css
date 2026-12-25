@@ -10,16 +10,28 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
 
-/* ── Landing page animations ── */
+/* ── Shared & Landing page animations ── */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(28px); }
+  from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+@keyframes bar-grow {
+  from { transform: scaleY(0); opacity: 0.4; }
+  to   { transform: scaleY(1); opacity: 1; }
 }
 @keyframes float {
   0%, 100% { transform: translateY(0px) scale(1); }
@@ -51,8 +63,9 @@
   to   { opacity: 1; transform: scale(1); }
 }
 
-.animate-fade-up        { animation: fade-up  0.7s ease both; }
-.animate-fade-in        { animation: fade-in  0.6s ease both; }
+.animate-fade-up        { animation: fade-up  0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-in        { animation: fade-in  0.45s ease both; }
+.animate-bar-grow       { transform-origin: bottom; animation: bar-grow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .animate-float          { animation: float      4s ease-in-out infinite; }
 .animate-float-slow     { animation: float-slow 6s ease-in-out infinite; }
 .animate-spin-slow      { animation: spin-slow  12s linear infinite; }
@@ -87,6 +100,16 @@
 .card-glow:hover {
   box-shadow: 0 0 32px rgba(59,130,246,0.18), 0 4px 24px rgba(0,0,0,0.3);
   border-color: rgba(59,130,246,0.4);
+}
+
+/* Smooth print output for invoices */
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
 }
 
 /* Subtle custom scrollbar */
