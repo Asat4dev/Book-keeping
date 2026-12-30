@@ -10,7 +10,6 @@ const CURRENCY_STORAGE_KEY = 'zayvoo_currency'
 
 const DEFAULT_BUSINESS = {
   businessName: 'ZAYVOO',
-  roleLabel: 'Admin',
   logoUrl: '',
   phone: '',
   storeSlug: '',

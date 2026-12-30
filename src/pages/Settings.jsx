@@ -10,7 +10,6 @@ export default function Settings() {
 
   const [displayName, setDisplayName] = useState(user?.displayName || '')
   const [businessName, setBusinessName] = useState(business.businessName || 'ZAYVOO')
-  const [roleLabel, setRoleLabel] = useState(business.roleLabel || 'Admin')
   const [logoUrl, setLogoUrl] = useState(business.logoUrl || '')
   const [phone, setPhone] = useState(business.phone || '')
   const [saving, setSaving] = useState(false)
@@ -22,7 +21,6 @@ export default function Settings() {
 
   useEffect(() => {
     setBusinessName(business.businessName || 'ZAYVOO')
-    setRoleLabel(business.roleLabel || 'Admin')
     setLogoUrl(business.logoUrl || '')
     setPhone(business.phone || '')
   }, [business])
@@ -55,7 +53,6 @@ export default function Settings() {
       }
       await updateBusiness({
         businessName: businessName.trim() || 'ZAYVOO',
-        roleLabel: roleLabel.trim() || 'Admin',
         logoUrl: logoUrl.trim(),
         phone: phone.trim(),
       })
@@ -166,16 +163,6 @@ export default function Settings() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Role Label</label>
-              <input
-                type="text"
-                value={roleLabel}
-                onChange={(e) => setRoleLabel(e.target.value)}
-                placeholder="Admin / Owner"
-                className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:border-indigo-500"
-              />
-            </div>
-            <div className="sm:col-span-2">
               <label className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
               <input
                 type="email"

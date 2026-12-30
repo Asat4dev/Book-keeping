@@ -154,9 +154,11 @@ export default function Sidebar({ isOpen, onClose, activeTab, onSelectTab, onLog
               <p className="font-bold text-slate-900 text-xs truncate group-hover:text-indigo-600 transition">
                 {displayName}
               </p>
-              <p className="text-slate-400 text-[11px] truncate">
-                {business?.roleLabel || 'Admin'}
-              </p>
+              {user?.email && (
+                <p className="text-slate-400 text-[11px] truncate">
+                  {user.email}
+                </p>
+              )}
             </div>
           </button>
 

@@ -133,11 +133,11 @@ export default function Landing() {
             <div className="relative">
               <div className="animate-pulse-ring absolute inset-0 rounded-xl bg-blue-500 opacity-40" />
               <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-bold text-sm shadow-lg shadow-blue-500/30">
-                ZB
+                AB
               </div>
             </div>
             <span className="font-bold text-lg tracking-tight">
-              Zayvoo<span className="text-blue-400">Books</span>
+              Asat<span className="text-blue-400">Books</span>
             </span>
           </div>
 
