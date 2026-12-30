@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useAppContext } from '../store/AppContext'
 
 /* ── tiny hook: count-up number on viewport entry ── */
 function useCountUp(target, duration = 1400, start = false) {
@@ -96,6 +97,7 @@ const TICKER_ITEMS = [
 
 export default function Landing() {
   const navigate = useNavigate()
+  const { user } = useAppContext()
   const statsRef = useRef(null)
   const [statsStarted, setStatsStarted] = useState(false)
 
@@ -148,20 +150,32 @@ export default function Landing() {
             >
               Features
             </a>
-            <button
-              type="button"
-              onClick={() => navigate('/login')}
-              className="px-4 py-1.5 text-sm text-slate-300 hover:text-white border border-white/10 hover:border-white/30 rounded-lg transition-all duration-200"
-            >
-              Log In
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/signup')}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-semibold transition-all duration-200 shadow-lg shadow-blue-600/30 hover:shadow-blue-500/40 hover:scale-105 active:scale-95"
-            >
-              Get Started →
-            </button>
+            {user ? (
+              <button
+                type="button"
+                onClick={() => navigate('/dashboard')}
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-semibold transition-all duration-200 shadow-lg shadow-blue-600/30 hover:shadow-blue-500/40 hover:scale-105 active:scale-95"
+              >
+                Go to Dashboard →
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => navigate('/login')}
+                  className="px-4 py-1.5 text-sm text-slate-300 hover:text-white border border-white/10 hover:border-white/30 rounded-lg transition-all duration-200"
+                >
+                  Log In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/signup')}
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-semibold transition-all duration-200 shadow-lg shadow-blue-600/30 hover:shadow-blue-500/40 hover:scale-105 active:scale-95"
+                >
+                  Get Started →
+                </button>
+              </>
+            )}
           </nav>
         </div>
       </header>
@@ -191,21 +205,34 @@ export default function Landing() {
 
           {/* CTA buttons */}
           <div className="animate-fade-up delay-300 flex flex-col sm:flex-row items-center justify-center gap-3 mb-16">
-            <button
-              type="button"
-              onClick={() => navigate('/signup')}
-              className="group w-full sm:w-auto px-7 py-3.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-sm transition-all duration-200 shadow-xl shadow-blue-600/30 hover:shadow-blue-500/50 hover:scale-105 active:scale-95"
-            >
-              Create Free Account
-              <span className="ml-2 inline-block group-hover:translate-x-1 transition-transform">→</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/login')}
-              className="w-full sm:w-auto px-7 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-slate-200 rounded-xl font-medium text-sm transition-all duration-200"
-            >
-              Sign In to Dashboard
-            </button>
+            {user ? (
+              <button
+                type="button"
+                onClick={() => navigate('/dashboard')}
+                className="group w-full sm:w-auto px-7 py-3.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-sm transition-all duration-200 shadow-xl shadow-blue-600/30 hover:shadow-blue-500/50 hover:scale-105 active:scale-95"
+              >
+                Open My Dashboard
+                <span className="ml-2 inline-block group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => navigate('/signup')}
+                  className="group w-full sm:w-auto px-7 py-3.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-sm transition-all duration-200 shadow-xl shadow-blue-600/30 hover:shadow-blue-500/50 hover:scale-105 active:scale-95"
+                >
+                  Create Free Account
+                  <span className="ml-2 inline-block group-hover:translate-x-1 transition-transform">→</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/login')}
+                  className="w-full sm:w-auto px-7 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-slate-200 rounded-xl font-medium text-sm transition-all duration-200"
+                >
+                  Sign In to Dashboard
+                </button>
+              </>
+            )}
           </div>
 
           {/* ── Animated Dashboard Preview ── */}
@@ -364,9 +391,9 @@ export default function Landing() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-bold text-[10px] text-white">
-              ZB
+              AB
             </div>
-            <span>© {CURRENT_YEAR} ZayvooBooks. All rights reserved.</span>
+            <span>© {CURRENT_YEAR} AsatBooks. All rights reserved.</span>
           </div>
           <div className="flex items-center gap-6">
             <a href="#features" className="hover:text-slate-300 transition">Features</a>

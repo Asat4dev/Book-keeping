@@ -39,10 +39,7 @@ function AppRoutes() {
   return (
     <Routes>
       {/* Public Pages */}
-      <Route
-        path="/"
-        element={user ? <Navigate to="/dashboard" replace /> : <Landing />}
-      />
+      <Route path="/" element={<Landing />} />
       <Route
         path="/login"
         element={user ? <Navigate to="/dashboard" replace /> : <Login />}

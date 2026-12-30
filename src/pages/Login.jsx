@@ -90,10 +90,10 @@ export default function Login() {
           className="mx-auto mb-6 flex items-center gap-2.5 group"
         >
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-bold text-sm shadow-lg shadow-blue-600/30 group-hover:scale-105 transition">
-            ZB
+            AB
           </div>
           <span className="font-extrabold text-xl tracking-tight">
-            Zayvoo<span className="text-blue-400">Books</span>
+            Asat<span className="text-blue-400">Books</span>
           </span>
         </button>
 
